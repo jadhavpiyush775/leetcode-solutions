@@ -1,18 +1,17 @@
 class Solution {
     public int peakIndexInMountainArray(int[] arr) {
-        int max=arr[0];
-        for(int i=1;i<arr.length;i++){
-
-            if(arr[i]>max){
-                max=arr[i];
+        int s=1;
+        int e=arr.length-2;
+        while(s<=e){
+            int mid=s+(e-s)/2;
+            if(arr[mid]>arr[mid-1] && arr[mid]>arr[mid+1]){
+                return mid;
+            }else if(arr[mid]>arr[mid-1]){
+                s=mid+1;
+            }    else{
+                e=mid-1;
             }
-        }
-        for(int i=0;i<arr.length;i++){
-            if(arr[i]==max){
-                return i;
-            }
-        }
-        return -1;
-        
+                }
+                return 1;
     }
 }

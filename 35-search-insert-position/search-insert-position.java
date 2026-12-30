@@ -1,16 +1,17 @@
 class Solution {
     public int searchInsert(int[] nums, int target) {
-        int start=0;
-        int end=nums.length-1;
-        while(start<=end){
-            int mid=start+(end-start)/2 ;
-            if(nums[mid]==target){
-                return mid;
-            }else if(nums[mid]<target){
-                start=mid+1;
-            }else{
-                end=mid-1;           }
-        }
-     return start;  
+        int s=0;
+        int e=nums.length-1;
+        while(s<=e){
+            int mid=s+(e-s)/2;
+                if(nums[mid]==target){
+                    return mid;
+                } else if(nums[mid]<target){
+                s=mid+1;
+                   }else{
+                    e=mid-1;
+                   }
+    }
+    return s;
     }
 }
